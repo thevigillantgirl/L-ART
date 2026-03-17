@@ -1,17 +1,22 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>L'Art du Chocolat | Confeitaria Artesanal</title>
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         :root {
-            --brand-primary: #8d5d46; /* Tom chocolate sofisticado */
-            --brand-secondary: #d4a373; /* Tom dourado suave */
+            --brand-primary: #8d5d46;
+            /* Tom chocolate sofisticado */
+            --brand-secondary: #d4a373;
+            /* Tom dourado suave */
             --brand-light: #fefae0;
             --bg-main: #faf9f6;
             --text-main: #2d2d2d;
@@ -33,8 +38,19 @@
             overflow-x: hidden;
         }
 
-        h1, h2, h3, .logo {
+        h1,
+        h2,
+        h3,
+        .logo {
             font-family: 'Playfair Display', serif;
+        }
+
+        /* --- Elementos Globais --- */
+        img {
+            max-width: 100%;
+            height: auto;
+            object-fit: cover;
+            display: block;
         }
 
         /* --- Navegação Profissional --- */
@@ -55,6 +71,8 @@
             color: var(--brand-primary);
             letter-spacing: 1px;
             text-transform: uppercase;
+            z-index: 1001;
+            /* Above mobile menu */
         }
 
         nav ul {
@@ -75,6 +93,22 @@
 
         nav a:hover {
             color: var(--brand-secondary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            z-index: 1001;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--brand-primary);
+            padding: 0.5rem;
         }
 
         /* --- Hero Section --- */
@@ -148,9 +182,9 @@
         .main-img-box {
             width: 80%;
             height: 100%;
-            background: url('https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&q=80&w=800') center/cover;
             border-radius: 200px 200px 0 0;
             box-shadow: 20px 20px 0 var(--brand-secondary);
+            object-fit: cover;
         }
 
         /* --- Section Styling --- */
@@ -195,17 +229,16 @@
 
         .item-card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
         }
 
         .item-img {
             height: 320px;
             width: 100%;
+            object-fit: cover;
             background-color: #f0f0f0;
             margin-bottom: 1.5rem;
             border-radius: 4px;
-            background-size: cover;
-            background-position: center;
             transition: opacity 0.3s ease;
         }
 
@@ -250,7 +283,8 @@
         .about-img {
             flex: 1;
             height: 600px;
-            background: url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&q=80&w=800') center/cover;
+            width: 100%;
+            object-fit: cover;
         }
 
         .about-text {
@@ -306,27 +340,192 @@
 
         /* --- Responsividade --- */
         @media (max-width: 1024px) {
-            .hero { grid-template-columns: 1fr; height: auto; padding-top: 150px; text-align: center; }
-            .hero-content { padding-right: 0; margin-bottom: 4rem; }
-            .hero-content p { margin: 0 auto 2.5rem; }
-            .cta-group { justify-content: center; }
-            .grid-collection { grid-template-columns: 1fr 1fr; }
-            .about-split { flex-direction: column; }
-            .about-img { width: 100%; height: 400px; }
+            .hero {
+                grid-template-columns: 1fr;
+                height: auto;
+                padding-top: 150px;
+                text-align: center;
+            }
+
+            .hero-content {
+                padding-right: 0;
+                margin-bottom: 4rem;
+            }
+
+            .hero-content p {
+                margin: 0 auto 2.5rem;
+            }
+
+            .cta-group {
+                justify-content: center;
+            }
+
+            .grid-collection {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .about-split {
+                flex-direction: column;
+            }
+
+            .about-img {
+                width: 100%;
+                height: 400px;
+            }
         }
 
-        @media (max-width: 600px) {
-            .grid-collection { grid-template-columns: 1fr; }
-            .footer-grid { grid-template-columns: 1fr; }
-            .hero-content h1 { font-size: 2.8rem; }
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 400px;
+                height: 100vh;
+                background-color: var(--white);
+                padding: 100px 2rem 2rem;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                transition: right 0.3s ease;
+                z-index: 1000;
+            }
+
+            nav.active {
+                right: 0;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 2rem;
+                align-items: center;
+            }
+
+            nav a {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                overflow-x: hidden;
+            }
+
+            h1,
+            h2,
+            h3,
+            p {
+                word-wrap: break-word;
+            }
+
+            /* Tipografia Responsiva */
+            .hero-content h1 {
+                font-size: 2.5rem;
+                line-height: 1.2;
+            }
+
+            .header-box h2 {
+                font-size: 2rem;
+            }
+
+            .about-text h2 {
+                font-size: 2rem;
+            }
+
+            .item-card h3 {
+                font-size: 1.25rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+                margin-bottom: 2rem;
+            }
+
+            /* Espaçamentos e Paddings */
+            header {
+                padding: 1rem 5%;
+            }
+
+            .section,
+            .about-text.section {
+                padding: 60px 5%;
+            }
+
+            footer {
+                padding: 3rem 5% 1.5rem;
+            }
+
+            .hero {
+                padding: 120px 5% 60px;
+            }
+
+            /* Grids em coluna única */
+            .grid-collection {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+                text-align: center;
+            }
+
+            .footer-links div {
+                justify-content: center;
+            }
+
+            /* Botões otimizados para touch */
+            .cta-group {
+                flex-direction: column;
+                gap: 1rem;
+                width: 100%;
+            }
+
+            .btn-primary {
+                width: 100%;
+                text-align: center;
+                padding: 1.2rem 1.5rem;
+                font-size: 1.1rem;
+            }
+
+            /* Imagens */
+            .main-img-box {
+                width: 100%;
+                height: 350px;
+                border-radius: 100px 100px 0 0;
+                box-shadow: 10px 10px 0 var(--brand-secondary);
+            }
+
+            .item-img {
+                height: 260px;
+                margin-bottom: 1rem;
+            }
+
+            .about-img {
+                height: 300px;
+            }
+
+            /* Ajustes finos adicionais */
+            .card-footer {
+                padding-top: 1.5rem;
+            }
+
+            .details-link {
+                padding: 0.5rem 0;
+                display: inline-block;
+            }
         }
     </style>
 </head>
+
 <body>
 
     <header id="main-header">
         <div class="logo">L'Art</div>
-        <nav>
+        <nav id="main-nav">
             <ul>
                 <li><a href="#home">Início</a></li>
                 <li><a href="#colecao">Coleção</a></li>
@@ -336,6 +535,9 @@
         </nav>
         <div class="header-actions">
             <i data-lucide="shopping-bag" style="cursor: pointer; color: var(--brand-primary);"></i>
+            <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Menu">
+                <i data-lucide="menu"></i>
+            </button>
         </div>
     </header>
 
@@ -343,14 +545,18 @@
         <div class="hero-content">
             <span>Depuis 1994</span>
             <h1>A Elegância em forma de Sabor.</h1>
-            <p>Confeitaria fina especializada em técnicas francesas e ingredientes de origem controlada para paladares exigentes.</p>
+            <p>Confeitaria fina especializada em técnicas francesas e ingredientes de origem controlada para paladares
+                exigentes.</p>
             <div class="cta-group">
                 <a href="#colecao" class="btn-primary">Ver Coleção</a>
-                <a href="#sobre" style="color: var(--brand-primary); font-weight: 600; text-decoration: none;">Conheça o Chef →</a>
+                <a href="#sobre"
+                    style="color: var(--brand-primary); font-weight: 600; text-decoration: none; padding: 1rem 0; display: inline-block;">Conheça
+                    o Chef →</a>
             </div>
         </div>
         <div class="hero-visual">
-            <div class="main-img-box"></div>
+            <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&q=80&w=800"
+                alt="Sobremesa principal" class="main-img-box">
         </div>
     </section>
 
@@ -362,9 +568,11 @@
         <div class="grid-collection">
             <!-- Item 1: Éclairs -->
             <div class="item-card">
-                <div class="item-img" style="background-image: url('https://images.unsplash.com/photo-1603532648955-039310d9ed75?auto=format&fit=crop&q=80&w=500');"></div>
+                <img src="https://images.unsplash.com/photo-1603532648955-039310d9ed75?auto=format&fit=crop&q=80&w=500"
+                    alt="Éclairs de Pistache" class="item-img">
                 <h3>Éclairs de Pistache</h3>
-                <p>Massa choux leve recheada com um aveludado creme de pistache siciliano e cobertura de chocolate branco.</p>
+                <p>Massa choux leve recheada com um aveludado creme de pistache siciliano e cobertura de chocolate
+                    branco.</p>
                 <div class="card-footer">
                     <a href="#" class="details-link">Saber mais</a>
                     <i data-lucide="arrow-right" size="18" style="color: var(--brand-secondary);"></i>
@@ -372,7 +580,8 @@
             </div>
             <!-- Item 2: Petit Gâteau -->
             <div class="item-card">
-                <div class="item-img" style="background-image: url('https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&q=80&w=500');"></div>
+                <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&q=80&w=500"
+                    alt="Petit Gâteau Noir" class="item-img">
                 <h3>Petit Gâteau Noir</h3>
                 <p>O equilíbrio perfeito entre o chocolate 70% cacau e o coração de caramelo salgado artesanal.</p>
                 <div class="card-footer">
@@ -382,7 +591,8 @@
             </div>
             <!-- Item 3: Tartelette -->
             <div class="item-card">
-                <div class="item-img" style="background-image: url('https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&q=80&w=500');"></div>
+                <img src="https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&q=80&w=500"
+                    alt="Tartelette de Frutas" class="item-img">
                 <h3>Tartelette de Frutas</h3>
                 <p>Frutas vermelhas frescas selecionadas sobre uma base crocante e baunilha pura de Madagascar.</p>
                 <div class="card-footer">
@@ -394,11 +604,14 @@
     </section>
 
     <section id="sobre" class="about-split">
-        <div class="about-img"></div>
+        <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&q=80&w=800"
+            alt="Nossa história no preparo" class="about-img">
         <div class="about-text section">
             <span>A Nossa Essência</span>
             <h2>Artesanato que se sente no paladar.</h2>
-            <p>Cada doce produzido na L'Art du Chocolat é uma obra única. Não utilizamos conservantes nem corantes artificiais. O nosso segredo reside na paciência e na qualidade da matéria-prima, importada diretamente de pequenos produtores globais.</p>
+            <p>Cada doce produzido na L'Art du Chocolat é uma obra única. Não utilizamos conservantes nem corantes
+                artificiais. O nosso segredo reside na paciência e na qualidade da matéria-prima, importada diretamente
+                de pequenos produtores globais.</p>
             <br>
             <p>Acreditamos que a doçaria é uma linguagem de afeto e sofisticação que transcende gerações.</p>
             <br>
@@ -410,7 +623,8 @@
         <div class="footer-grid">
             <div>
                 <div class="footer-logo">L'Art</div>
-                <p style="opacity: 0.7; max-width: 300px;">Criando momentos inesquecíveis através da alta confeitaria artesanal desde 1994.</p>
+                <p style="opacity: 0.7; max-width: 300px;">Criando momentos inesquecíveis através da alta confeitaria
+                    artesanal desde 1994.</p>
             </div>
             <div class="footer-links">
                 <h4>Explorar</h4>
@@ -433,7 +647,8 @@
                 </p>
             </div>
         </div>
-        <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; text-align: center; font-size: 0.8rem; opacity: 0.6;">
+        <div
+            style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; text-align: center; font-size: 0.8rem; opacity: 0.6;">
             &copy; 2024 L'Art du Chocolat. Design de Portfólio.
         </div>
     </footer>
@@ -457,6 +672,34 @@
                 header.style.padding = '1.5rem 8%';
             }
         });
+
+        // Menu Mobile Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mainNav = document.getElementById('main-nav');
+        let isMenuOpen = false;
+
+        const toggleMenu = () => {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mainNav.classList.add('active');
+                mobileBtn.innerHTML = '<i data-lucide="x"></i>';
+            } else {
+                mainNav.classList.remove('active');
+                mobileBtn.innerHTML = '<i data-lucide="menu"></i>';
+            }
+            lucide.createIcons();
+        };
+
+        mobileBtn.addEventListener('click', toggleMenu);
+
+        // Fechar menu ao clicar em um link
+        const navLinks = mainNav.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (isMenuOpen) toggleMenu();
+            });
+        });
     </script>
 </body>
+
 </html>
